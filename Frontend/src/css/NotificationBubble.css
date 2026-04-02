@@ -1,0 +1,55 @@
+/* NOTIFICATION BUBBLE */
+.notification-bubble {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  animation: bubbleSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  min-width: 300px;
+  justify-content: space-between;
+}
+
+.notification-bubble.success {
+  background-color: #f0fdf4;
+  color: #166534;
+  border: 1px solid #dcfce7;
+}
+
+.notification-bubble.error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fee2e2;
+}
+
+.bubble-close {
+  background: none; border: none; cursor: pointer; color: inherit; opacity: 0.6; display: flex;
+}
+.bubble-close:hover { opacity: 1; }
+
+@keyframes bubbleSlideUp {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.btn-danger.confirm-state {
+  background-color: #991b1b;
+  border-color: #7f1d1d;
+  color: white;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}

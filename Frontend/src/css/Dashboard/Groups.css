@@ -1,0 +1,227 @@
+ 
+.groups-container-modern {
+  width: 100%;
+  max-width: 800px; 
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.groups-header-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.groups-header-modern h2 { margin: 0; font-size: 1.5rem; color: #0f172a; }
+.groups-header-modern p { margin: 4px 0 0 0; color: #64748b; font-size: 0.9rem; }
+
+.btn-new-group {
+  background: #2563eb; color: white; border: none; padding: 10px 16px; 
+  border-radius: 99px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+}
+
+.groups-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.group-item-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.group-item-card.expanded {
+  border-color: #2563eb;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.group-item-card.new-group-mode {
+  border: 2px dashed #2563eb;
+  background: #f8fafc;
+}
+
+.group-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  cursor: pointer;
+  background: white;
+}
+.group-item-card.expanded .group-header-row {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.limit-badge {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background-color: #f1f5f9; 
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.limit-badge.full {
+  background-color: #fffbeb; 
+  color: #b45309;           
+  border-color: #fcd34d;
+}
+
+.header-left { display: flex; align-items: center; gap: 12px; }
+
+.icon-box {
+  width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+}
+.icon-box.blue { background: #eff6ff; color: #2563eb; }
+.icon-box.green { background: #ecfdf5; color: #10b981; }
+
+.header-info h3 { margin: 0; font-size: 1rem; color: #1e293b; }
+.member-count { font-size: 0.85rem; color: #64748b; }
+.group-title-input { font-weight: 600; color: #2563eb; }
+
+.expand-btn {
+  background: transparent; border: none; color: #94a3b8; cursor: pointer;
+}
+
+.group-body {
+  padding: 20px;
+  background: #fdfdfd;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-section { margin-bottom: 20px; }
+.form-section label { display: block; font-size: 0.85rem; font-weight: 600; color: #64748b; margin-bottom: 8px; }
+
+.modern-input {
+  width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.95rem; background: white;
+}
+.modern-input:focus { outline: none; border-color: #2563eb; }
+.modern-input:disabled { background: #f1f5f9; color: #94a3b8; }
+
+.members-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+
+.member-row-modern { display: flex; gap: 10px; align-items: center; }
+.modern-input.name { flex: 1; }
+.modern-input.email { flex: 1.5; } 
+
+.icon-btn { background: none; border: none; color: #ef4444; padding: 6px; cursor: pointer; opacity: 0.6; }
+.icon-btn:hover { opacity: 1; background: #fef2f2; border-radius: 6px; }
+
+.add-member-link {
+  background: none; border: none; color: #2563eb; font-weight: 500; font-size: 0.9rem; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; padding: 0;
+}
+.add-member-link:hover { text-decoration: underline; }
+
+.group-footer {
+  display: flex; justify-content: flex-end; gap: 12px; padding-top: 16px; border-top: 1px solid #e2e8f0;
+}
+
+.btn-primary {
+  background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 500; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-primary:disabled { opacity: 0.7; }
+
+.btn-danger {
+  background: #fef2f2; color: #ef4444; border: 1px solid #fee2e2; padding: 10px 16px; border-radius: 8px; font-weight: 500; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.btn-secondary {
+  background: white; border: 1px solid #cbd5e1; color: #64748b; padding: 10px 16px; border-radius: 8px; cursor: pointer;
+}
+
+.empty-placeholder {
+  text-align: center; padding: 40px; color: #94a3b8; border: 2px dashed #e2e8f0; border-radius: 12px;
+}
+.empty-placeholder button {
+  display: block; margin: 10px auto; background: none; border: none; color: #2563eb; font-weight: 600; cursor: pointer;
+}
+
+.validation-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #fef2f2;
+  color: #ef4444;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  border: 1px solid #fee2e2;
+  animation: slideDown 0.2s ease-out;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.updated-badge {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 600px) {
+  .member-row-modern {
+    flex-direction: column; 
+    align-items: stretch;
+    background: white;
+    padding: 12px;
+    border: 1px solid #f1f5f9;  
+    border-radius: 8px;
+    gap: 8px;
+    position: relative; 
+  }
+  
+  .icon-btn.delete-row {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;  /* Match input height roughly */
+    height: 40px;
+    border: 1px solid #babbbd; /* Matches input border */
+    border-radius: 20%;        /* Matches input radius */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    z-index: 10;
+  }
+
+  .modern-input.name {
+    width: calc(100% - 50px) !important; /* Adjusted for larger button */
+    height: 42px;
+  }
+
+  .modern-input.email {
+    width: 100% !important;
+  }
+
+  .group-footer {
+    flex-direction: column-reverse; /* Save on top, Delete on bottom */
+    gap: 12px;
+  }
+  
+  .btn-primary, .btn-danger, .btn-secondary { width: 100%; justify-content: center; }
+}

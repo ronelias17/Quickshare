@@ -1,0 +1,214 @@
+/* Navbar.css */
+
+/* --- 1. NAVBAR CONTAINER --- */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 64px;
+  background-color: white;
+  border-bottom: 1px solid #e2e8f0;
+  /* Ensure navbar stays on top of page content */
+  z-index: 50; 
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 24px;
+  
+  /* DESKTOP LAYOUT: Use Flexbox to put Logo and Links side-by-side */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  background-color: white; 
+}
+
+/* --- 2. TOP BAR (Logo + Hamburger) --- */
+.nav-top-bar {
+  /* On Desktop, this is just a wrapper for the logo. 
+     We remove specific styling so it fits into the flex container. */
+  display: flex;
+  align-items: center;
+  /* z-index is only needed for mobile layering */
+}
+
+/* Logo Styling */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.logo-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 8px;
+}
+
+.mobile-menu-btn {
+  display: none; /* Hidden on Desktop */
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #0f172a;
+  margin-left: auto; /* Push to right if needed */
+}
+
+/* --- 3. MENU CONTENT (Links + Search) --- */
+.nav-content {
+  /* DESKTOP LAYOUT: Flex flow next to logo */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1; /* Take remaining width */
+  margin-left: 40px; /* Spacing from Logo */
+}
+
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-search-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  margin: 0 20px;
+}
+
+/* Link Items */
+.nav-item {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.nav-item:hover, .nav-item.active { color: #2563eb; }
+.nav-item.active { font-weight: 600; }
+
+/* Desktop Buttons */
+.logout-btn {
+  display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 500;
+  color: #475569; background-color: #f1f5f9; padding: 8px 16px; border-radius: 99px; border: none; cursor: pointer;
+}
+.logout-btn:hover { background-color: #e2e8f0; color: #0f172a; }
+
+.register-btn { background-color: #2563eb; color: white !important; padding: 8px 20px; border-radius: 8px; }
+
+.mobile-greeting-section, .mobile-footer-actions { display: none; }
+.desktop-greeting { font-size: 0.9rem; color: #94a3b8; margin-right: 10px; }
+.mobile-backdrop { display: none; }
+
+
+@media (max-width: 900px) {
+  
+  .nav-container {
+    display: block; 
+    padding: 0;     
+  }
+
+  .nav-top-bar {
+    position: relative;
+    z-index: 51; 
+    background-color: white;
+    height: 64px; 
+    padding: 0 24px;
+    justify-content: space-between; 
+    width: 100%;
+  }
+
+  .mobile-menu-btn { display: block; }
+
+  .nav-content {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: auto;
+    max-height: 85vh; 
+    overflow-y: auto;
+    
+    margin: 0;
+    flex-direction: column;
+    align-items: stretch;
+    
+    z-index: 40; 
+    background-color: #f8fafc;
+    
+    padding-top: 80px; 
+    padding-bottom: 24px;
+    padding-left: 24px; 
+    padding-right: 24px;
+
+    transform: translateY(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-content.active {
+    transform: translateY(0);
+  }
+
+  .mobile-backdrop {
+    display: block; 
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+    z-index: 30; 
+  }
+
+  .mobile-greeting-section {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0;
+  }
+  .user-avatar-circle {
+    width: 32px; height: 32px; background: #dbeafe; color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  }
+  .user-name-text { font-weight: 600; color: #1e293b; font-size: 1.05rem; }
+
+  .nav-search-wrapper { width: 100%; margin: 0 0 20px 0; order: 2; }
+  
+  .links-group {
+    flex-direction: column; align-items: flex-start; width: 100%; gap: 16px; margin-bottom: 24px; order: 3;
+  }
+  .nav-item { font-size: 1.05rem; width: 100%; }
+
+  .mobile-footer-actions {
+    display: block; margin-top: 10px; padding-top: 20px; border-top: 1px solid #e2e8f0; order: 4;
+  }
+  
+  .logout-btn-mobile {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px;
+    background-color: white; border: 1px solid #e2e8f0; color: #ef4444; border-radius: 8px; font-weight: 600;
+  }
+
+  .desktop-user-actions, .desktop-greeting { display: none; }
+
+  .mobile-auth-buttons {
+    display: flex; flex-direction: row; gap: 12px; width: 100%; margin-top: 10px;
+  }
+  .mobile-auth-item {
+    flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px;
+    border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 0.95rem;
+  }
+  .login-btn-mobile { background-color: #f1f5f9; color: #475569; }
+  .register-btn-mobile { background-color: #2563eb; color: white !important; }
+}

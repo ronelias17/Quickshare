@@ -1,0 +1,212 @@
+/* src/Components/Dashboard/MobileFileCards.css */
+
+.mobile-msg-empty {
+  color: #64748b;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.mobile-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-file-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  position: relative;
+}
+.mf-top-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-right: 30px; 
+}
+
+.mf-ext-box {
+  background: #eff6ff;
+  color: #3b82f6;
+  min-width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.mf-file-info {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mf-filename {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  color: #1e293b;
+  margin-bottom: 2px;
+  font-weight: 700; 
+}
+
+.mf-file-id {
+  font-size: 11px;
+  color: #94a3b8;
+  font-family: monospace;
+}
+
+.mf-cancel-wrapper {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.mf-cancel-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.mf-cancel-btn:hover {
+  background: #fef2f2;
+}
+
+.mf-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.mf-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mf-label {
+  font-size: 10px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mf-value {
+  font-size: 12px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.mf-security-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.mf-status-pill {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mf-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.mf-badge.pin {
+  background: #fffbeb;
+  border-color: #fef3c7;
+}
+
+.mf-badge.group {
+  background: #eff6ff;
+  border-color: #dbeafe;
+}
+
+.mf-badge-label {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.mf-badge.pin .mf-badge-label { color: #b45309; }
+.mf-badge.group .mf-badge-label { color: #1d4ed8; }
+
+.mf-badge-value {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mf-badge.pin .mf-badge-value { 
+  font-family: monospace; 
+  color: #92400e; 
+}
+.mf-badge.group .mf-badge-value { 
+  color: #1e40af; 
+}
+
+.mf-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.mf-page-btn {
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.2s;
+}
+
+.mf-page-btn:disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+  border-color: #f1f5f9;
+}
+
+.mf-page-info {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
