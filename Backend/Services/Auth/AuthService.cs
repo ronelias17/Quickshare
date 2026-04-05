@@ -116,12 +116,11 @@ public class AuthService : IAuthService
             if (!user.IsActive || !user.EmailVerified) return new AuthResponse { Success = false, Message = "User account is not active." };
 
             var newAccessToken = _tokenService.GenerateAccessToken(user);
-            var newRefreshToken = _tokenService.GenerateRefreshToken();
-            user.RefreshToken = newRefreshToken;
+            
             user.RefreshTokenExpires = DateTime.UtcNow.AddDays(7);
             await _userDAL.UpdateAsync(user);
 
-            return new AuthResponse { Success = true, Message = "Token refreshed successfully", Token = newAccessToken, RefreshToken = newRefreshToken, User = MapUserDto(user) };
+            return new AuthResponse { Success = true, Message = "Token refreshed successfully", Token = newAccessToken, RefreshToken = user.RefreshToken, User = MapUserDto(user) };
         }
         catch (Exception)
         {
@@ -139,6 +138,25 @@ public class AuthService : IAuthService
         user.VerificationCodeExpires = DateTime.UtcNow.AddHours(24);
         await _userDAL.UpdateAsync(user);
         await _emailService.SendVerificationCodeAsync(user.Email, verificationCode, user.Name);
+    }
+    
+    public async Task<AuthResponse> LogoutAsync(string userId)
+    {
+        try
+        {
+            var user = await _userDAL.GetByIdAsync(userId);
+            if (user == null) return new AuthResponse { Success = false, Message = "User not found." };
+            
+            user.RefreshToken = null;
+            user.RefreshTokenExpires = null;
+            await _userDAL.UpdateAsync(user);
+            
+            return new AuthResponse { Success = true, Message = "Logged out successfully." };
+        }
+        catch (Exception)
+        {
+            return new AuthResponse { Success = false, Message = "Logout failed. Please try again." };
+        }
     }
 
     public async Task<AuthResponse> UpdateUserAsync(string userId, UpdateUserRequest request)

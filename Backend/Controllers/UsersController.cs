@@ -131,6 +131,26 @@ public class UsersController : ControllerBase
             user = result.User
         });
     }
+    
+    /// <summary>Logs out the current user and invalidates the session.</summary>
+    [HttpPost("logout")]
+    [Authorize]
+    public async Task<IActionResult> Logout()
+    {
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? User.FindFirst("sub")?.Value;
+        if (string.IsNullOrEmpty(userId))
+        {
+            return Unauthorized(new { error = "User not authenticated." });
+        }
+        
+        var result = await _authService.LogoutAsync(userId);
+        if (!result.Success)
+        {
+            return BadRequest(new { error = result.Message });
+        }
+        
+        return Ok(new { success = true, message = "Logged out successfully." });
+    }
 
     // User Management Endpoints
 

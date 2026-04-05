@@ -8,6 +8,7 @@ public interface IAuthService
     Task<AuthResponse> VerifyEmailAsync(VerifyEmailRequest request);
     Task<AuthResponse> LoginAsync(LoginRequest request);
     Task<AuthResponse> RefreshTokenAsync(string refreshToken);
+    Task<AuthResponse> LogoutAsync(string userId);
     Task ResendVerificationCodeAsync(string email);
 
     // User management

@@ -33,6 +33,7 @@ export const UserProvider = ({ children }) => {
     } catch (error) {
       if (error.status === 401) {
         localStorage.removeItem('token');
+        localStorage.removeItem('refreshToken');
       }
       console.log("No valid session:", error);
       setUser(null);
@@ -42,7 +43,13 @@ export const UserProvider = ({ children }) => {
   }
 
   async function logout() {
+    try {
+      await api.post('/api/Users/logout');
+    } catch (e) {
+       console.error("Logout error", e);
+    }
     localStorage.removeItem('token');
+    localStorage.removeItem('refreshToken');
     setUser(null);
   }
 

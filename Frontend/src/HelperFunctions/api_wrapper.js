@@ -38,6 +38,32 @@ const api = {
       }
 
       if (!response.ok) {
+        // 3. Handle Unauthorized (401) with Refresh Token
+        if (response.status === 401 && !options._isRetry) {
+          const refreshToken = localStorage.getItem('refreshToken');
+          if (refreshToken) {
+            try {
+              // Attempt to refresh
+              const refreshResponse = await fetch(`${API_URL}/api/Users/refresh`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ refreshToken })
+              });
+
+              if (refreshResponse.ok) {
+                const refreshData = await refreshResponse.json();
+                localStorage.setItem('token', refreshData.token);
+                if (refreshData.refreshToken) localStorage.setItem('refreshToken', refreshData.refreshToken);
+
+                // Retry original request
+                return await this.request(endpoint, { ...options, _isRetry: true });
+              }
+            } catch (refreshErr) {
+              console.error("[REFRESH ERROR]", refreshErr);
+            }
+          }
+        }
+
         throw { status: response.status, message: (data && data.error) || data || 'API Request Failed' };
       }
 
