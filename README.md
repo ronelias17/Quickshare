@@ -106,6 +106,7 @@ Commands should be run through the **terminal** within the respective project fo
 | Endpoint | Method | Description | Auth |
 | :--- | :--- | :--- | :--- |
 | `/api/users/login` | `POST` | Authenticate & get JWT tokens | Guest |
+| `/api/users/logout` | `POST` | Log user out & invalidates token | User |
 | `/api/users/register` | `POST` | Create a new account | Guest |
 | `/api/users/verify` | `POST` | Verify email with code | Guest |
 | `/api/users/resend-code` | `POST` | Resend verification email | Guest |
